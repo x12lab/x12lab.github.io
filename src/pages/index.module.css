@@ -1,10 +1,16 @@
 .main { max-width: 1140px; margin: 0 auto; padding: 3.5rem 1.5rem 4.5rem; width: 100%; }
-.header { margin-bottom: 2.5rem; }
-.header h1 { font-size: clamp(2.2rem, 3.5vw, 3.4rem); margin: 0 0 .45rem; letter-spacing: -.045em; }
-.header p { color: var(--ifm-color-emphasis-700); font-size: 1.15rem; }
+.identity { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 1.5rem 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--ifm-color-emphasis-300); }
+.identity h1 { font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1.13; margin: 0; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.identity h1 span { display: block; color: var(--ifm-color-primary); }
+.labAside { border-left: 2px solid var(--ifm-color-primary); padding-left: 1.25rem; min-width: 0; }
+.labAside p { font-size: 1rem; font-weight: 600; margin: 0 0 .5rem; }
+.binary { display: block; max-width: 62ch; font-size: .79rem; line-height: 1.65; color: var(--ifm-color-emphasis-700); background: transparent; padding: 0; border: 0; white-space: normal; overflow-wrap: anywhere; }
+.header { margin-bottom: 1.4rem; }
+.header h2 { font-size: clamp(1.6rem, 2.5vw, 2rem); margin: 0 0 .35rem; letter-spacing: -.03em; }
+.header p { color: var(--ifm-color-emphasis-700); font-size: 1.05rem; margin-bottom: 0; }
 .product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 32%); gap: 1.75rem 2.5rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 1rem; padding: clamp(1.3rem, 4vw, 3rem); background: var(--ifm-background-surface-color); overflow: hidden; }
 .content { align-self: center; }
-.content h2 { font-size: clamp(2rem, 4.4vw, 3.95rem); line-height: 1.07; letter-spacing: -.045em; margin: 0 0 1rem; }
+.content h3 { font-size: clamp(2rem, 4.4vw, 3.95rem); line-height: 1.07; letter-spacing: -.045em; margin: 0 0 1rem; }
 .lead { color: var(--ifm-color-primary); font-size: clamp(1.1rem, 2.3vw, 1.55rem); font-weight: 650; }
 .content > p:not(.lead) { font-size: 1.08rem; line-height: 1.65; max-width: 37rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
@@ -15,6 +21,8 @@
 .preview img { display: block; width: 100%; height: auto; }
 @media (max-width: 720px) {
   .main { padding: 2rem 1rem 3rem; }
+  .identity { grid-template-columns: 1fr; gap: 1.15rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; }
+  .labAside { padding-left: .85rem; }
   .header { margin-bottom: 1.4rem; }
   .product { grid-template-columns: 1fr; gap: 1.4rem; }
   .watchPanel img { width: min(65%, 210px); }

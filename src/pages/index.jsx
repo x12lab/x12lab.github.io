@@ -8,6 +8,11 @@ import styles from './index.module.css';
 const storeUrl = 'https://apps.garmin.com/apps/a10244aa-1158-4adb-a83d-440b3189acec';
 const copy = {
   en: {
+    labTitle: 'Labowatory of Xperiments.',
+    labSubtitle: 'No Hoomans Involved.',
+    labJoke: "Wut? AI? Nah, haven't heard of it.",
+    labBinary: '01001110 01100101 01110110 01100101 01110010',
+    binaryLabel: 'Never, encoded in binary',
     title: 'Documentation',
     description: 'User guides for x12lab applications.',
     subtitle: 'Understand the cost of your run',
@@ -17,6 +22,11 @@ const copy = {
     imageAlt: 'Cost of Running on a Garmin watch showing Net Beat Cost',
   },
   ru: {
+    labTitle: 'Labалатория Xпериментов',
+    labSubtitle: 'без человеков',
+    labJoke: 'Шта? ИИ? Не, не слышали.',
+    labBinary: '11010000 10011101 11010000 10111000 11010000 10111010 11010000 10111110 11010000 10110011 11010000 10110100 11010000 10110000',
+    binaryLabel: 'Никогда, в двоичном коде',
     title: 'Документация',
     description: 'Руководства пользователя приложений x12lab.',
     subtitle: 'Поймите стоимость своего бега',
@@ -34,13 +44,20 @@ export default function Home() {
   return (
     <Layout title={t.title} description={t.description}>
       <main className={styles.main}>
-        <header className={styles.header}>
-          <h1>{t.title}</h1>
-          <p>{t.description}</p>
+        <header className={styles.identity}>
+          <h1>{t.labTitle}{' '}<span>{t.labSubtitle}</span></h1>
+          <div className={styles.labAside}>
+            <p>{t.labJoke}</p>
+            <code className={styles.binary} aria-label={t.binaryLabel}>{t.labBinary}</code>
+          </div>
         </header>
+        <section className={styles.header} aria-labelledby="docs-title">
+          <h2 id="docs-title">{t.title}</h2>
+          <p>{t.description}</p>
+        </section>
         <section className={styles.product} aria-labelledby="product-title">
           <div className={styles.content}>
-            <h2 id="product-title">Cost of Running</h2>
+            <h3 id="product-title">Cost of Running</h3>
             <p className={styles.lead}>{t.subtitle}</p>
             <p>{t.productDescription}</p>
             <div className={styles.actions}>

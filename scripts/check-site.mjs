@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 
+const identity = {
+  en: ['Labowatory of Xperiments.', 'No Hoomans Involved.', 'Wut? AI? Nah,', 'Never'],
+  ru: ['Labалатория Xпериментов', 'без человеков', 'Шта? ИИ? Не, не слышали.', 'Никогда'],
+};
+
 for (const locale of ['en', 'ru']) {
   const base = locale === 'en' ? 'build' : 'build/ru';
   const lang = locale;
@@ -9,6 +14,12 @@ for (const locale of ['en', 'ru']) {
   const guide = readFileSync(join(base, 'cost-of-running/index.html'), 'utf8');
   const route = locale === 'en' ? '/cost-of-running/' : '/ru/cost-of-running/';
   assert.match(home, /Cost of Running/);
+  const [labTitle, labSubtitle, labJoke, codeword] = identity[locale];
+  for (const label of [labTitle, labSubtitle, labJoke]) {
+    assert.ok(home.includes(label), `Missing ${locale} identity: ${label}`);
+  }
+  const binary = Array.from(Buffer.from(codeword, 'utf8'), byte => byte.toString(2).padStart(8, '0')).join(' ');
+  assert.ok(home.includes(binary), `Incorrect ${locale} identity binary`);
   assert.ok(home.includes(`href="${route}"`), `Missing localized guide link on ${locale} homepage`);
   assert.match(guide, /Cost of Running/);
   assert.ok(guide.includes(`lang="${lang}"`), `Incorrect document language: ${locale}`);
