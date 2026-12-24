@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {readFileSync, existsSync, readdirSync} from 'node:fs';
+import {join} from 'node:path';
+
+for (const locale of ['en', 'ru']) {
+  const base = locale === 'en' ? 'build' : 'build/ru';
+  const lang = locale;
+  const home = readFileSync(join(base, 'index.html'), 'utf8');
+  const guide = readFileSync(join(base, 'cost-of-running/index.html'), 'utf8');
+  const route = locale === 'en' ? '/cost-of-running/' : '/ru/cost-of-running/';
+  assert.match(home, /Cost of Running/);
+  assert.ok(home.includes(`href="${route}"`), `Missing localized guide link on ${locale} homepage`);
+  assert.match(guide, /Cost of Running/);
+  assert.ok(guide.includes(`lang="${lang}"`), `Incorrect document language: ${locale}`);
+  assert.ok(guide.includes('https://apps.garmin.com/apps/a10244aa-1158-4adb-a83d-440b3189acec'));
+  assert.ok((guide.match(/<h2\b/g) || []).length >= 10, `Missing guide sections: ${locale}`);
+  assert.ok((guide.match(/<img\b/g) || []).length >= 10, `Missing guide illustrations: ${locale}`);
+  assert.ok(guide.includes('/cost-of-running/') && guide.includes('/ru/cost-of-running/'), 'Missing locale navigation');
+  for (const match of guide.matchAll(/<img[^>]+src="([^"]+)"/g)) {
+    const src = match[1];
+    if (src.startsWith('/') && !src.startsWith('//')) {
+      assert.ok(existsSync(join('build', src)), `Missing built image ${src}`);
+    }
+  }
+  assert.ok(readdirSync(base).some(name => /^search-index.*\.json$/.test(name)), `Missing ${locale} local search index`);
+  console.log(`PASS: ${locale} homepage, guide, images, locale navigation and search index`);
+}

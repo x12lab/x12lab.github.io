@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "x12lab",
+    "description": "The title in the navbar"
+  },
+  "item.label.User guide": {
+    "message": "Руководство пользователя",
+    "description": "Navbar item with label User guide"
+  },
+  "item.label.Connect IQ Store": {
+    "message": "Connect IQ Store",
+    "description": "Navbar item with label Connect IQ Store"
+  }
+}
