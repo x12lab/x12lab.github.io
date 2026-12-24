@@ -15,6 +15,7 @@ for (const locale of ['en', 'ru']) {
   const route = locale === 'en' ? '/cost-of-running/' : '/ru/cost-of-running/';
   assert.match(home, /Cost of Running/);
   for (const [html, page] of [[home, 'home'], [guide, 'guide']]) {
+    assert.ok(!/<b[^>]*class="[^"]*navbar__title\b/.test(html), `Duplicate ${locale} ${page} navbar title`);
     assert.ok(html.includes('img/brand/favicon.svg'), `Missing ${locale} ${page} favicon`);
     for (const variant of ['black', 'white']) {
       assert.ok(html.includes(`img/brand/wordmark-${variant}.svg`), `Missing ${locale} ${page} ${variant} wordmark`);
