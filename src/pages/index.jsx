@@ -3,6 +3,7 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import ThemedImage from '@theme/ThemedImage';
 import styles from './index.module.css';
 
 const storeUrl = 'https://apps.garmin.com/apps/a10244aa-1158-4adb-a83d-440b3189acec';
@@ -41,11 +42,16 @@ export default function Home() {
   const t = copy[currentLocale] || copy.en;
   const watchImage = useBaseUrl('img/cost-of-running/net-beat-cost-watch.webp');
   const mountainImage = useBaseUrl('img/cost-of-running/mountain-run.png');
+  const markLight = useBaseUrl('img/brand/mark-black.svg');
+  const markDark = useBaseUrl('img/brand/mark-white.svg');
   return (
     <Layout title={t.title} description={t.description}>
       <main className={styles.main}>
         <header className={styles.identity}>
-          <h1>{t.labTitle}{' '}<span>{t.labSubtitle}</span></h1>
+          <div className={styles.labLockup}>
+            <ThemedImage className={styles.labMark} sources={{light: markLight, dark: markDark}} alt="x12lab" width={240} height={240} />
+            <h1>{t.labTitle}{' '}<span>{t.labSubtitle}</span></h1>
+          </div>
           <div className={styles.labAside}>
             <p>{t.labJoke}</p>
             <code className={styles.binary} aria-label={t.binaryLabel}>{t.labBinary}</code>

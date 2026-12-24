@@ -1,5 +1,6 @@
 const config = {
   title: 'x12lab Documentation',
+  favicon: 'img/brand/favicon.svg',
   url: 'https://x12lab.github.io',
   baseUrl: '/',
   organizationName: 'x12lab',
@@ -41,7 +42,13 @@ const config = {
   themeConfig: {
     colorMode: {respectPrefersColorScheme: true},
     navbar: {
-      title: 'x12lab',
+      logo: {
+        alt: 'x12lab.',
+        src: 'img/brand/wordmark-black.svg',
+        srcDark: 'img/brand/wordmark-white.svg',
+        width: 126,
+        height: 29,
+      },
       items: [
         {type: 'doc', docId: 'cost-of-running/index', position: 'left', label: 'User guide'},
         {href: 'https://apps.garmin.com/apps/a10244aa-1158-4adb-a83d-440b3189acec', label: 'Connect IQ Store', position: 'right'},

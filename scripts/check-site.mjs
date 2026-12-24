@@ -14,6 +14,16 @@ for (const locale of ['en', 'ru']) {
   const guide = readFileSync(join(base, 'cost-of-running/index.html'), 'utf8');
   const route = locale === 'en' ? '/cost-of-running/' : '/ru/cost-of-running/';
   assert.match(home, /Cost of Running/);
+  for (const [html, page] of [[home, 'home'], [guide, 'guide']]) {
+    assert.ok(html.includes('img/brand/favicon.svg'), `Missing ${locale} ${page} favicon`);
+    for (const variant of ['black', 'white']) {
+      assert.ok(html.includes(`img/brand/wordmark-${variant}.svg`), `Missing ${locale} ${page} ${variant} wordmark`);
+    }
+  }
+  for (const variant of ['black', 'white']) {
+    assert.ok(home.includes(`img/brand/mark-${variant}.svg`), `Missing ${locale} ${variant} mark`);
+  }
+
   const [labTitle, labSubtitle, labJoke, codeword] = identity[locale];
   for (const label of [labTitle, labSubtitle, labJoke]) {
     assert.ok(home.includes(label), `Missing ${locale} identity: ${label}`);
@@ -36,3 +46,8 @@ for (const locale of ['en', 'ru']) {
   assert.ok(readdirSync(base).some(name => /^search-index.*\.json$/.test(name)), `Missing ${locale} local search index`);
   console.log(`PASS: ${locale} homepage, guide, images, locale navigation and search index`);
 }
+
+for (const name of ['mark-black.svg', 'mark-white.svg', 'wordmark-black.svg', 'wordmark-white.svg', 'favicon.svg', 'favicon.ico']) {
+  assert.ok(existsSync(join('build/img/brand', name)), `Missing brand asset: ${name}`);
+}
+console.log('PASS: brand assets, theme-aware navigation and favicons');

@@ -1,6 +1,8 @@
 .main { max-width: 1140px; margin: 0 auto; padding: 3.5rem 1.5rem 4.5rem; width: 100%; }
-.identity { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 1.5rem 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--ifm-color-emphasis-300); }
-.identity h1 { font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1.13; margin: 0; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.identity { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); align-items: center; gap: 1.5rem 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--ifm-color-emphasis-300); }
+.labLockup { display: grid; grid-template-columns: clamp(5rem, 10.5vw, 8rem) minmax(0, 1fr); align-items: center; gap: clamp(.85rem, 2vw, 1.45rem); }
+.labMark { width: 100%; height: auto; }
+.identity h1 { font-size: clamp(1.55rem, 2.85vw, 2.55rem); line-height: 1.13; margin: 0; letter-spacing: -.045em; overflow-wrap: anywhere; }
 .identity h1 span { display: block; color: var(--ifm-color-primary); }
 .labAside { border-left: 2px solid var(--ifm-color-primary); padding-left: 1.25rem; min-width: 0; }
 .labAside p { font-size: 1rem; font-weight: 600; margin: 0 0 .5rem; }
@@ -22,6 +24,8 @@
 @media (max-width: 720px) {
   .main { padding: 2rem 1rem 3rem; }
   .identity { grid-template-columns: 1fr; gap: 1.15rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; }
+  .labLockup { grid-template-columns: clamp(4rem, 20vw, 6rem) minmax(0, 1fr); }
+  .identity h1 { font-size: clamp(1.2rem, 5vw, 2rem); }
   .labAside { padding-left: .85rem; }
   .header { margin-bottom: 1.4rem; }
   .product { grid-template-columns: 1fr; gap: 1.4rem; }
